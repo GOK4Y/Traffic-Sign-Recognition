@@ -1,0 +1,56 @@
+{% extends "base.html" %} 
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body p-4 text-center">
+                
+                <h2 class="fw-bold text-dark mb-3">Traffic Sign Classification</h2>
+                
+                <img src="{{ url_for('static', filename='images/image.png') }}" alt="Traffic Signs"
+                    class="img-fluid mb-4 rounded shadow-sm" style="max-height: 200px; width: auto;">
+
+                <form id="upload-file" method="post" enctype="multipart/form-data">
+                    
+                    <div class="upload-area p-4 mb-3" id="drop-zone">
+                        <div class="icon-container mb-2">
+                            <i class="fa-solid fa-cloud-arrow-up fa-3x text-secondary"></i>
+                        </div>
+                        <h5 class="fw-semibold text-secondary">Drag & Drop Image Here</h5>
+                        <p class="text-muted small mb-0">or click to browse</p>
+                    </div>
+
+                    <input type="file" name="file" id="imageUpload" accept=".png, .jpg, .jpeg" hidden>
+
+                </form>
+
+                <div class="image-section mt-4" style="display:none;">
+                    <div class="preview-container mx-auto shadow-sm rounded-3 overflow-hidden mb-3">
+                        <div id="imagePreview"></div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm" id="btn-predict">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i> Predict
+                    </button>
+                </div>
+
+                <div class="loader text-center mt-4" style="display:none;">
+                    <div class="spinner-border text-primary mb-2" role="status"></div>
+                    <p class="text-muted fw-semibold">Processing Image...</p>
+                </div>
+
+                <div id="result" class="mt-4" style="display:none;">
+                    <div class="alert alert-success d-inline-block px-5 py-3 rounded-3 shadow-sm">
+                        <h5 class="alert-heading mb-0 fw-bold">
+                            Model Prediction: <span id="result-text" class="text-dark"></span>
+                        </h5>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

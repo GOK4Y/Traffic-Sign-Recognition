@@ -1,0 +1,41 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #eef2f3;
+}
+
+.upload-area {
+    border: 2px dashed #adb5bd;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+.upload-area:hover {
+    border-color: #0d6efd;
+    background-color: #f8f9fa;
+}
+
+.upload-area.highlight {
+    border-color: #198754;
+    background-color: #e8f5e9;
+}
+
+.preview-container {
+    width: 200px;
+    height: 200px;
+    background-color: #f8f9fa;
+    border: 3px solid #fff;
+}
+
+#imagePreview {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.card {
+    background: #ffffff;
+}
